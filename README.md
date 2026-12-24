@@ -1,5 +1,7 @@
 # tile-puzzle-solvers
 
+**English** | [简体中文](README_zh.md)
+
 High-performance **C++17 + Python** combinatorial optimization solvers, independent replay verifiers, and unsupervised grid clustering algorithms for four classic tile-matching board puzzle families.
 
 > **Scope / 范围说明**: This repository focuses strictly on **combinatorial search algorithms, heuristics, independent verification, and offline grid clustering**. It contains **no** game clients, network interception, protocol parsers, UI automation, or proprietary assets.
