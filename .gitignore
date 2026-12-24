@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+cpp/layered_match3_beam
+cpp/dynamic_match3_hybrid
+cpp/tile_push_dfs
+cpp/sum10_beam_lns
