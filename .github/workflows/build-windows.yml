@@ -1,0 +1,45 @@
+name: Build Windows desktop app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app.py"
+      - "puzzle_solvers/**"
+      - "cpp/**"
+      - "scripts/**"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install MinGW compiler
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-gcc
+      - name: Add MinGW to PATH
+        shell: pwsh
+        run: echo "C:\\msys64\\mingw64\\bin" >> $env:GITHUB_PATH
+      - name: Install packager
+        run: python -m pip install --upgrade pip pyinstaller
+      - name: Build desktop executable
+        run: python scripts/build_windows.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: 羊了个羊助手-Windows-x64
+          path: dist/羊了个羊助手.exe
+          if-no-files-found: error
+          retention-days: 14
