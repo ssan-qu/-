@@ -34,6 +34,8 @@ def build_cpp_solver(name: str, *, force: bool = False) -> Path:
     with tempfile.TemporaryDirectory(prefix="puzzle-build-", dir=CPP_DIR) as tmp:
         out = Path(tmp) / binary.name
         cmd = [compiler, "-O3", "-std=c++17", str(source), "-o", str(out)]
+        if os.name == "nt":
+            cmd[1:1] = ["-static", "-static-libgcc", "-static-libstdc++"]
         subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=120)
         out.replace(binary)
     return binary
